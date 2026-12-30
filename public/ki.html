@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KI Collaboration · Muhanad Restoration of Vision</title>
+  <!-- Font & base style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f5f9fe;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0b2a41;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 30, 60, 0.08);
+      padding: 2.5rem 2rem;
+    }
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #d9e9f5;
+      padding-bottom: 1.5rem;
+    }
+    .title-section h1 {
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+      color: #003b5c;
+    }
+    .title-section .sub {
+      font-size: 1rem;
+      color: #2c6e9c;
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+    .badge {
+      background: #e2f0fa;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #005a8c;
+      border: 1px solid #b8d8f0;
+      white-space: nowrap;
+    }
+    .badge i {
+      font-style: normal;
+      margin-right: 6px;
+    }
+    /* link strip */
+    .links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.5rem 0 2rem 0;
+      padding: 0.8rem 1.5rem;
+      background: #eef6fd;
+      border-radius: 60px;
+      align-items: center;
+    }
+    .links-bar a {
+      color: #004b7a;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      transition: background 0.2s;
+    }
+    .links-bar a:hover {
+      background: #d4e6f5;
+    }
+    .links-bar a::before {
+      content: "↗";
+      font-weight: 400;
+      opacity: 0.7;
+    }
+    /* grid layout */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.2rem;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #d9e9f5;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.6rem;
+      box-shadow: 0 4px 12px rgba(0, 50, 80, 0.03);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(0, 70, 120, 0.06);
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #003b5c;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.01em;
+      border-left: 6px solid #0077be;
+      padding-left: 0.8rem;
+    }
+    .card h2 span {
+      font-size: 1.5rem;
+    }
+    .staff-list, .contact-list {
+      list-style: none;
+    }
+    .staff-list li, .contact-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed #cde1f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+    }
+    .staff-list li:last-child, .contact-list li:last-child {
+      border-bottom: none;
+    }
+    .staff-list a, .contact-list a {
+      color: #005a8c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .staff-list a:hover, .contact-list a:hover {
+      text-decoration: underline;
+    }
+    .contact-highlight {
+      background: #e9f3fc;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #003b5c;
+      margin-left: auto;
+    }
+    .framework-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .framework-tags span {
+      background: #ddeeff;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #00355c;
+      border: 1px solid #b8d6f0;
+    }
+    /* letters section */
+    .letters-section {
+      margin: 2rem 0 2rem 0;
+    }
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .letter-card {
+      background: #f9fcff;
+      border: 1px solid #cde1f0;
+      border-radius: 1rem;
+      padding: 1.3rem;
+      transition: all 0.15s;
+    }
+    .letter-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #003b5c;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .letter-preview {
+      font-size: 0.82rem;
+      color: #2c5a78;
+      line-height: 1.4;
+      background: #ffffff;
+      padding: 0.7rem;
+      border-radius: 0.8rem;
+      margin: 0.8rem 0;
+      border-left: 3px solid #0077be;
+      max-height: 80px;
+      overflow-y: auto;
+      white-space: pre-line;
+      font-family: 'Inter', monospace;
+    }
+    .letter-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+    .btn-small {
+      background: #ffffff;
+      border: 1px solid #b8d6f0;
+      border-radius: 30px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #005a8c;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .btn-small:hover {
+      background: #e2f0fa;
+    }
+    .btn-copy {
+      background: #0077be;
+      color: white;
+      border: none;
+    }
+    .btn-copy:hover {
+      background: #005f9e;
+    }
+    /* workspace */
+    .workspace {
+      background: #f0f7fe;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      margin: 2rem 0;
+      border: 1px solid #cde1f0;
+    }
+    .workspace h2 {
+      border-left-color: #0077be;
+      margin-bottom: 0.8rem;
+    }
+    .workspace-desc {
+      font-size: 0.9rem;
+      color: #2c5a78;
+      margin-bottom: 1.2rem;
+    }
+    .notes-area {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    textarea {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 1rem;
+      border: 1px solid #b8d6f0;
+      font-family: 'Inter', monospace;
+      font-size: 0.9rem;
+      background: white;
+      resize: vertical;
+      min-height: 150px;
+      line-height: 1.5;
+    }
+    textarea:focus {
+      outline: 2px solid #0077be;
+      border-color: transparent;
+    }
+    .workspace-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn {
+      background: white;
+      border: 1px solid #0077be;
+      border-radius: 60px;
+      padding: 0.7rem 1.6rem;
+      font-weight: 600;
+      color: #0077be;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: #0077be;
+      color: white;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: #005f9e;
+    }
+    .btn:hover {
+      background: #e2f0fa;
+    }
+    .btn-primary:hover {
+      background: #005f9e;
+    }
+    .status-msg {
+      font-size: 0.85rem;
+      color: #2a6b96;
+      background: #d9ecfa;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-weight: 500;
+    }
+    /* privacy */
+    .privacy-box {
+      background: #f6fafe;
+      border-radius: 1rem;
+      padding: 1.4rem 1.6rem;
+      border: 1px solid #cde1f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+    }
+    .privacy-text {
+      flex: 2;
+      font-size: 0.88rem;
+      color: #1a4b6b;
+    }
+    .privacy-text strong {
+      color: #003b5c;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #cde1f0;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .footer-links a {
+      color: #005a8c;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .small-note {
+      font-size: 0.7rem;
+      color: #6e8fa8;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    i.emoji-icon {
+      font-style: normal;
+      filter: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="title-section">
+      <h1>KI–Muhanad Collaboration</h1>
+      <div class="sub">Restoration of Vision Initiative · Karolinska Institutet gateway</div>
+    </div>
+    <div class="badge">
+      <i>🔬</i> Research gateway · updated 2026
+    </div>
+  </div>
+
+  <!-- global links bar -->
+  <div class="links-bar">
+    <a href="https://muhanad-delta.vercel.app/" target="_blank" rel="noopener">Muhanad platform</a>
+    <a href="https://drug-discovery-wine.vercel.app/" target="_blank" rel="noopener">Nobel 2026 Discovery</a>
+    <a href="https://drug2026.blogspot.com/2026/10/welcome-to-drug-discovery-2026.html" target="_blank" rel="noopener">Drug Discovery 2026 blog</a>
+  </div>
+
+  <!-- 2‑column institutional & contacts -->
+  <div class="grid-2col">
+    <!-- KI institutional links -->
+    <div class="card">
+      <h2><span>🏛️</span> KI institutional links</h2>
+      <ul class="staff-list">
+        <li><a href="#" target="_blank">🔐 Staff portal (KI)</a> <span class="contact-highlight">internal</span></li>
+        <li><a href="#" target="_blank">📋 Research support – grants & ethics</a></li>
+        <li><a href="#" target="_blank">🧠 Department of Clinical Neuroscience</a></li>
+        <li><a href="#" target="_blank">👁️ Division of Eye and Vision</a></li>
+        <li><a href="#" target="_blank">🤝 KI Collaborations Office</a></li>
+      </ul>
+      <div style="margin-top: 1rem; font-size: 0.85rem; color: #2c5a78; background: #eef6fd; padding: 0.6rem 1rem; border-radius: 30px;">
+        ⚡ For external researchers: please use the KI research support desk.
+      </div>
+    </div>
+
+    <!-- Scientific contacts -->
+    <div class="card">
+      <h2><span>👤</span> Scientific contacts</h2>
+      <ul class="contact-list">
+        <li>
+          <span>🧑‍🔬</span> <strong>Professor Tony Pansell</strong>
+          <a href="#" style="margin-left: auto; font-size: 0.8rem;">✉️ contact</a>
+        </li>
+        <li>
+          <span>🧑‍🔬</span> <strong>Professor Anders Kvanta</strong>
+          <a href="#" style="margin-left: auto; font-size: 0.8rem;">✉️ contact</a>
+        </li>
+        <li style="border-bottom: none; padding-top: 0.8rem; font-size: 0.9rem; color: #2c5a78;">
+          <span>📧</span> Both are affiliated with <strong>St. Erik Eye Hospital</strong> and KI.
+        </li>
+      </ul>
+      <div style="margin-top: 1rem; background: #e2f0fa; padding: 0.8rem; border-radius: 1rem; font-size: 0.85rem;">
+        <strong>Direct correspondence</strong> – use the letter templates below for formal outreach.
+      </div>
+    </div>
+  </div>
+
+  <!-- Research collaboration framework -->
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2><span>🧪</span> Research collaboration framework</h2>
+    <p style="margin-bottom: 0.8rem; color: #1e4b6e;">Core pillars for the Muhanad–KI partnership:</p>
+    <div class="framework-tags">
+      <span>Cerebral visual impairment</span>
+      <span>Neuroplasticity</span>
+      <span>Retinal research</span>
+      <span>Optogenetics</span>
+      <span>Artificial intelligence</span>
+      <span>Restoration of vision</span>
+    </div>
+    <p style="margin-top: 1.4rem; font-size: 0.9rem; color: #1e4b6e;">
+      We aim to co-develop translational projects, share data ethically, and align with KI’s vision for regenerative ophthalmology.
+    </p>
+  </div>
+
+  <!-- Three dedicated correspondence letters -->
+  <div class="letters-section">
+    <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
+      <span style="font-size: 1.8rem;">📄</span>
+      <h2 style="font-size: 1.5rem; font-weight: 600; color: #003b5c;">Correspondence letters · ready for review</h2>
+    </div>
+    <div class="letters-grid">
+      <!-- letter 1 -->
+      <div class="letter-card">
+        <h3>📧 1 · To Prof. Tony Pansell</h3>
+        <div class="letter-preview" id="letter1Text">Dear Professor Pansell,
+
+We are reaching out from the Muhanad Restoration of Vision Initiative to explore collaboration on cerebral visual impairment and neuroplasticity. Your work on visual development is highly relevant. We would welcome a brief meeting to discuss potential synergies.
+
+With regards,
+Muhanad Initiative</div>
+        <div class="letter-actions">
+          <button class="btn-small btn-copy" data-target="letter1Text">Copy</button>
+          <button class="btn-small">Download</button>
+        </div>
+      </div>
+      <!-- letter 2 -->
+      <div class="letter-card">
+        <h3>📧 2 · To Prof. Anders Kvanta</h3>
+        <div class="letter-preview" id="letter2Text">Dear Professor Kvanta,
+
+On behalf of the Muhanad Restoration of Vision Initiative, I am writing to express interest in retinal research and optogenetic approaches. We believe a collaboration with your group at St. Erik Eye Hospital could accelerate translational discoveries. We would be glad to share our platform and discuss further.
+
+Sincerely,
+Muhanad Initiative</div>
+        <div class="letter-actions">
+          <button class="btn-small btn-copy" data-target="letter2Text">Copy</button>
+          <button class="btn-small">Download</button>
+        </div>
+      </div>
+      <!-- letter 3 -->
+      <div class="letter-card">
+        <h3>📧 3 · To KI Research Support</h3>
+        <div class="letter-preview" id="letter3Text">To the KI Research Support Office,
+
+We are seeking guidance on establishing a formal collaboration between the Muhanad Restoration of Vision Initiative and Karolinska Institutet. Specifically, we would appreciate information on ethical review, data sharing agreements, and available funding programmes. Thank you for your time.
+
+Kind regards,
+Muhanad Initiative</div>
+        <div class="letter-actions">
+          <button class="btn-small btn-copy" data-target="letter3Text">Copy</button>
+          <button class="btn-small">Download</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KI–Muhanad Discussion Workspace (saves locally) -->
+  <div class="workspace">
+    <h2><span>💬</span> KI–Muhanad Discussion Workspace</h2>
+    <div class="workspace-desc">
+      Meeting notes · questions · decisions · follow‑up actions. <strong>Saved locally in your browser</strong> (no server).
+    </div>
+    <div class="notes-area">
+      <textarea id="workspaceNotes" placeholder="Write your notes here… e.g. meeting date, attendees, action items, open questions."></textarea>
+      <div class="workspace-actions">
+        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+          <button class="btn" id="saveNotesBtn">💾 Save locally</button>
+          <button class="btn btn-primary" id="downloadNotesBtn">⬇ Download notes</button>
+          <button class="btn" id="clearNotesBtn">🗑 Clear</button>
+        </div>
+        <span id="saveStatus" class="status-msg">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy & governance -->
+  <div class="privacy-box">
+    <div class="privacy-text">
+      <strong>🔒 Privacy & governance</strong> – We prioritise consent, medical‑data protection, and clear research boundaries. All correspondence and notes are handled confidentially. Data shared within this collaboration must adhere to GDPR and KI’s data protection policy. The workspace notes are stored only in your browser.
+    </div>
+    <div style="font-size: 0.75rem; color: #5588aa; white-space: nowrap;">
+      ⚖️ Research boundaries apply
+    </div>
+  </div>
+
+  <!-- Footer links to platform and Nobel -->
+  <div class="footer-links">
+    <a href="https://muhanad-delta.vercel.app/" target="_blank">Muhanad platform</a>
+    <a href="https://drug-discovery-wine.vercel.app/" target="_blank">Nobel 2026 Discovery</a>
+    <a href="https://drug2026.blogspot.com/2026/10/welcome-to-drug-discovery-2026.html" target="_blank">Drug Discovery 2026 blog</a>
+  </div>
+  <div class="small-note">
+    Muhanad Restoration of Vision Initiative · Karolinska Institutet collaboration gateway · page designed for international research partnership.
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- COPY LETTERS ----------
+    const copyButtons = document.querySelectorAll('.btn-copy');
+    copyButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const textEl = document.getElementById(targetId);
+        if (!textEl) return;
+        const text = textEl.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          const originalText = this.innerText;
+          this.innerText = 'Copied!';
+          setTimeout(() => { this.innerText = originalText; }, 1500);
+        }).catch(() => {
+          alert('Copy failed. Please select and copy manually.');
+        });
+      });
+    });
+
+    // ---------- SIMPLE "DOWNLOAD" (for letter cards) ----------
+    // Since it's a button without data-target, we'll handle via closest .letter-card
+    const downloadLetterBtns = document.querySelectorAll('.letter-card .btn-small:not(.btn-copy)');
+    downloadLetterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const card = this.closest('.letter-card');
+        const preview = card.querySelector('.letter-preview');
+        if (!preview) return;
+        const text = preview.innerText;
+        const blob = new Blob([text], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'letter_' + Date.now() + '.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    });
+
+    // ---------- WORKSPACE NOTES: localStorage ----------
+    const notesTextarea = document.getElementById('workspaceNotes');
+    const saveBtn = document.getElementById('saveNotesBtn');
+    const downloadBtn = document.getElementById('downloadNotesBtn');
+    const clearBtn = document.getElementById('clearNotesBtn');
+    const statusSpan = document.getElementById('saveStatus');
+
+    // Load saved notes on page load
+    function loadNotes() {
+      const saved = localStorage.getItem('ki_muhanad_workspace_notes');
+      if (saved) {
+        notesTextarea.value = saved;
+        statusSpan.innerText = 'Loaded from local storage';
+      } else {
+        notesTextarea.value = '';
+        statusSpan.innerText = 'No saved notes';
+      }
+    }
+    loadNotes();
+
+    // Save notes to localStorage
+    saveBtn.addEventListener('click', function() {
+      try {
+        localStorage.setItem('ki_muhanad_workspace_notes', notesTextarea.value);
+        statusSpan.innerText = '✔ Saved locally (browser)';
+        setTimeout(() => { statusSpan.innerText = 'Ready'; }, 2500);
+      } catch (e) {
+        statusSpan.innerText = '⚠ Storage error (full?)';
+      }
+    });
+
+    // Download notes as .txt
+    downloadBtn.addEventListener('click', function() {
+      const content = notesTextarea.value;
+      const blob = new Blob([content], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'KI_Muhanad_notes_' + new Date().toISOString().slice(0,19).replace(/:/g,'-') + '.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      statusSpan.innerText = '⬇ Downloaded';
+      setTimeout(() => { statusSpan.innerText = 'Ready'; }, 2000);
+    });
+
+    // Clear notes (textarea only, not storage – but optionally also clear storage? better only textarea, user can save empty)
+    clearBtn.addEventListener('click', function() {
+      if (confirm('Clear the workspace notes? (This does not delete saved copy until you press Save)')) {
+        notesTextarea.value = '';
+        statusSpan.innerText = 'Cleared (not saved)';
+        setTimeout(() => { statusSpan.innerText = 'Ready'; }, 1500);
+      }
+    });
+
+    // Optionally store on input? not automatic – but also we can add a beforeunload warning? no need.
+
+    // Extra: allow double-click save? not needed.
+
+    // Ensure that if user modifies textarea and tries to leave, they can save manually.
+
+    // Add "save on ctrl+s" – nice touch
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        saveBtn.click();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
