@@ -120,6 +120,11 @@ return (
         🇬🇧 English Medical Report (PDF) →
       </a>
     </p>
+    <p>
+      <a href="/ki.html" target="_blank" rel="noopener noreferrer">
+        🇸🇪 KI Research Collaboration Gateway →
+      </a>
+    </p>
   </section>
 
   <section id="about" className="section">
